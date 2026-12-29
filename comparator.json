@@ -1,0 +1,19 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Erdos112.erdos_112.variants.larson_mitchell"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": false,
+  "definition_names": [
+    "Erdos112.IsIndep",
+    "Erdos112.IsTransTournament",
+    "Erdos112.ErdosRadoProperty",
+    "Erdos112.dirRamsey"
+  ]
+}

@@ -1,0 +1,96 @@
+version: v0.4
+project:
+  name: Erdos112LarsonMitchell
+  description: Lean 4 formalization of the Larson–Mitchell (1997) quadratic upper bound k(n, 3) ≤ n² for Erdős Problem #112 (Erdos112.erdos_112.variants.larson_mitchell).
+  authors:
+  - 洪浩淼 (Hong Haomiao)
+  license: Apache-2.0
+  responsible_maintainers:
+  - 洪浩淼 (Hong Haomiao)
+classification:
+  arxiv:
+  - math.CO
+  msc2020:
+  - 05C55
+  - 05C20
+  - 05D10
+sources:
+- title: On a problem of Erdős and Rado
+  authors:
+  - Jean A. Larson
+  - William J. Mitchell
+  location: Annals of Combinatorics, Vol. 1 (1997), pp. 245–252 (DOI 10.1007/BF02558478)
+  type: paper
+  relationship: formalizes
+  note: Original proof of the directed Ramsey upper bound k(n, 3) ≤ n² for every natural number n.
+- title: New bounds on the Ramsey number r(I_m, L_n)
+  authors:
+  - Ferdinand Ihringer
+  - Deepak Rajendraprasad
+  - Tim Weinert
+  location: Discrete Mathematics, Vol. 344 (2021), 112268 (arXiv:1707.09556, https://arxiv.org/abs/1707.09556)
+  type: paper
+  relationship: references
+  note: Modern exposition of the out/in-neighborhood independence and non-neighborhood induction (Lemma 2.1 and Corollary 2.2) and subsequent sharpening to n² - n + 3.
+- title: Partition relations and transitivity domains of binary relations
+  authors:
+  - Paul Erdős
+  - Richard Rado
+  location: Journal of the London Mathematical Society, Vol. 42 (1967), pp. 624–633
+  type: paper
+  relationship: references
+  note: Original formulation of the directed Ramsey problem k(n, m) and initial upper bound.
+- title: Erdős Problem #112
+  location: https://www.erdosproblems.com/112
+  type: other
+  relationship: references
+  note: Problem statement and bibliography for Erdős Problem #112.
+- title: google-deepmind/formal-conjectures (FormalConjectures/ErdosProblems/112.lean)
+  location: https://github.com/google-deepmind/formal-conjectures/blob/6c1210edb49f999eba27cd87f682a1dd5b5efe83/FormalConjectures/ErdosProblems/112.lean
+  type: other
+  relationship: adapts
+  note: 'Source of target statement(s): Erdos112.erdos_112.variants.larson_mitchell.'
+related_formalizations:
+- id: https://github.com/google-deepmind/formal-conjectures/blob/6c1210edb49f999eba27cd87f682a1dd5b5efe83/FormalConjectures/ErdosProblems/112.lean
+  relationship: adapts
+  note: Adapted Erdos112.erdos_112.variants.larson_mitchell and its four supporting definitions from upstream commit 6c1210edb49f999eba27cd87f682a1dd5b5efe83.
+- id: https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-19-000257
+  relationship: references
+  note: Existing Palomar entry formalizing the distinct general Erdős–Rado bound Erdos112.erdos_112.variants.erdos_rado (not imported; does not prove larson_mitchell).
+status:
+  scope: Lean 4 formalization by Gemini Neon of Erdos112.erdos_112.variants.larson_mitchell
+    from google-deepmind/formal-conjectures (0 sorry in Solution.lean; Challenge.lean
+    intentionally retains the sorry placeholder for comparator statement verification).
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+build:
+  lean_toolchain: leanprover/lean4:v4.36.0
+  mathlib_rev: fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+  command: lake build Challenge Solution
+automation:
+  methods:
+  - method: agent
+    models:
+    - Gemini Neon
+    framework: Lean 4 proof development
+    tool_setup: Lean 4, Mathlib and Lake
+  notes: Hong Haomiao directed the project, established the research selection criteria,
+    coordinated the AI-assisted workflow, and maintains the repository. Gemini Neon
+    generated and refined the Lean formalization and assisted with verification under
+    human direction.
+review:
+  status: agent-reviewed
+  notes: Mechanically checked via Lake build, standalone lean -o re-compilation, axiom
+    checks, and two-way upstream/pp.all alignment checks. No independent human review
+    of the mathematical proof is claimed.
+alignment:
+  namespace: Erdos112
+  statements:
+  - name: erdos_112.variants.larson_mitchell
+    status: exact
+    note: Exact match verified against FormalConjectures/ErdosProblems/112.lean at
+      commit 6c1210edb49f999eba27cd87f682a1dd5b5efe83.
